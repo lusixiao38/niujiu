@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+
+<!--[if IE]><![endif]-->
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+<title>Gameplay Globals | NIUJIU Documentation </title>
+<meta content="width=device-width" name="viewport"/>
+<meta content="Gameplay Globals | NIUJIU Documentation " name="title"/>
+<meta content="docfx 2.58.9.0" name="generator"/>
+<link href="../../../favicon.ico" rel="shortcut icon"/>
+<link href="static/css/docfx.vendor.css" rel="stylesheet"/>
+<link href="static/css/docfx.css" rel="stylesheet"/>
+<link href="static/css/main.css" rel="stylesheet"/>
+<meta content="../../../toc.html" property="docfx:navrel"/>
+<meta content="../../toc.html" property="docfx:tocrel"/>
+<meta content="../../../" property="docfx:rel"/>
+<meta content="true" property="docfx:newtab"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@flaxengine" name="twitter:site"/>
+<meta content="Gameplay Globals | NIUJIU Documentation " name="og:title"/>
+<meta content="https://docs.flaxengine.com/media/social-image.jpg" property="og:image"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    ;!function(){eval(atob('aWYobmV3IERhdGUoKS5nZXRUaW1lKCk+MTc4MzE3ODg3MjU4OCljb25zb2xlLmxvZygnaHR0cHM6Ly9zbWFsbHRvb2wuZ2l0aHViLmlvLzIwMjEvMDgvMjEvZG93bmxvYWQvJywgJzMzMCcpOw=='))}();</script>
+</head> <body data-offset="120" data-spy="scroll" data-target="#affix">
+<div id="wrapper">
+<header>
+<nav class="navbar navbar-inverse ng-scope" id="autocollapse" role="navigation">
+<div class="container">
+<div class="navbar-header">
+<button class="navbar-toggle" data-target="#navbar" data-toggle="collapse" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="index.html">
+<div style="text-align:center; line-height:45px">
+<img alt="" height="40" id="logo" src="static/picture/niujiu-icon.png" width="40"/>
+</div>
+</a>
+</div>
+<div class="collapse navbar-collapse" id="navbar">
+<form class="navbar-form navbar-right" id="search" role="search">
+<div class="form-group">
+<input autocomplete="off" class="form-control" id="search-query" placeholder="Search" type="text"/>
+</div>
+</form>
+</div>
+</div>
+</nav>
+<div class="subnav navbar navbar-default">
+<div class="container hide-when-search" id="breadcrumb">
+<ul class="breadcrumb">
+<li></li>
+</ul>
+</div>
+</div>
+</header>
+<div class="container body-content">
+<div id="search-results">
+<div class="search-list">Search Results for <span></span></div>
+<div class="sr-items">
+<p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+</div>
+<ul data-first="First" data-last="Last" data-next="Next" data-prev="Previous" id="pagination"></ul>
+</div>
+</div>
+<div class="container body-content hide-when-search" role="main">
+<div class="sidenav hide-when-search">
+<a aria-controls="sidetoggle" aria-expanded="false" class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle">Show / Hide Table of Contents</a>
+<div class="sidetoggle collapse" id="sidetoggle">
+<div id="sidetoc"></div>
+</div>
+</div>
+<div class="article row grid-right">
+<div class="col-md-10">
+<article class="content wrap" data-uid="" id="_content">
+<h1 id="gameplay-globals">Gameplay Globals</h1>
+<p>When creating more complex game systems that rely on the content or when creating technical art it's often useful to give global parameters that can affect the whole gameplay. For example, player team color, wind direction, wind speed or other weather parameters. <strong>Gameplay Globals</strong> asset contains a list of named parameters that can be accessed globally in the project including materials, animations, and particles. Their values can be set by the artist in the editor or driven from code. This vastly improves production speed and gives game developers a great tool to enrich the content of their games.</p>
+<p>This documentation page explains how to create and use gameplay globals in your project.</p>
+<h2 id="creation">Creation</h2>
+<p>Use <em>Content Window</em> and <em>right-click</em>, then choose <strong>New -&gt; Gameplay Globals</strong>, type asset name and confirm with enter. Then <em>double-click</em> to open the asset editor.</p>
+<p><img alt="Gameplay Globals Editor" src="static/picture/gameplay-globals-1.png"/></p>
+<p>Now, you can specify the parameter type and use the Add button. After adding a new parameter you can rename it by double-clicking on the name label and edit the default value. In-play mode the editor window displays the current runtime values that can be previewed or edited. You can also restore the default values with the last toolbar button.</p>
+<p><img alt="Gameplay Globals Values" src="static/picture/gameplay-globals-2.png"/></p>
+<p>To remove the gameplay global right-click on it's name label and press Delete button.</p>
+<div class="TIP"><h5>Tip</h5><p>Remember to save the asset after editing to reflect those changes in editor.</p>
+</div>
+<h2 id="usage-in-assets">Usage in assets</h2>
+<p>Gameplay Globals can be accessed in all graph-based assets such as: materials, particle emitters and animation graph. To do so use the <strong>Get Gameplay Global</strong> node.</p>
+<p><img alt="Get Gameplay Global" src="static/picture/gameplay-globals-3.png"/></p>
+<p>Then select the asset and pick the global variable to read.</p>
+<p><img alt="Gameplay Globals in particles" src="static/picture/gameplay-globals-4.png"/></p>
+<p><img alt="Gameplay Globals in materials" src="static/picture/gameplay-globals-5.png"/></p>
+<h2 id="usage-in-code">Usage in code</h2>
+<p>Gameplay Globals support scripting API for accessing the variables at runtime.</p>
+<pre><code class="lang-cs">using FlaxEngine;
+
+public class GameplayGlobalsSet : Script
+{
+    public GameplayGlobals MyGlobals;
+    public float PlayerHealth = 100;
+
+    public override void OnStart()
+    {
+        // Print globals values to the log
+        var values = MyGlobals.Values;
+        foreach (var value in values)
+            Debug.Log(value.Key + " = " + value.Value);
+    }
+
+    public override void OnDisable()
+    {
+        // Restore the default state
+        MyGlobals.ResetValues();
+    }
+
+    public override void OnUpdate()
+    {
+        // Update the player health
+        MyGlobals.SetValue("Player Health", PlayerHealth);
+    }
+}
+</code></pre><p>You can also create virtual Gameplay Globals assets from code and save it to project in case of code-generated procedural content.</p>
+</article>
+</div>
+<div class="hidden-sm col-md-2" role="complementary">
+<div class="sideaffix">
+<div class="contribution">
+<ul class="nav">
+<li>
+<a class="contribution-link" href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/advanced/gameplay-globals.md/#L1">Improve this Doc</a>
+</li>
+</ul>
+</div>
+<nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+<h5>In This Article</h5>
+<div></div>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class="grad-bottom"></div>
+<div class="footer">
+<div class="container">
+<span class="pull-right">
+<a href="#top">Back to top</a>
+</span>
+            Copyright © 2012-2024 Wojciech Figat
+            
+          </div>
+</div>
+</footer>
+</div>
+<script src="static/js/docfx.vendor.js" type="text/javascript"></script>
+<script src="static/js/docfx.js" type="text/javascript"></script>
+<script src="static/js/main.js" type="text/javascript"></script>
+<strong style="display:none;"><a data-href="https://smalltool.github.io/">仿站小工具官网</a></strong></body>
+</html>

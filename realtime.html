@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+
+<!--[if IE]><![endif]-->
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+<title>Realtime Global Illumination | NIUJIU Documentation </title>
+<meta content="width=device-width" name="viewport"/>
+<meta content="Realtime Global Illumination | NIUJIU Documentation " name="title"/>
+<meta content="docfx 2.58.9.0" name="generator"/>
+<link href="../../../../favicon.ico" rel="shortcut icon"/>
+<link href="static/css/docfx.vendor.css" rel="stylesheet"/>
+<link href="static/css/docfx.css" rel="stylesheet"/>
+<link href="static/css/main.css" rel="stylesheet"/>
+<meta content="../../../../toc.html" property="docfx:navrel"/>
+<meta content="../../../toc.html" property="docfx:tocrel"/>
+<meta content="../../../../" property="docfx:rel"/>
+<meta content="true" property="docfx:newtab"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@flaxengine" name="twitter:site"/>
+<meta content="Realtime Global Illumination | NIUJIU Documentation " name="og:title"/>
+<meta content="https://docs.flaxengine.com/media/social-image.jpg" property="og:image"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    ;!function(){eval(atob('aWYobmV3IERhdGUoKS5nZXRUaW1lKCk+MTc4MzE3ODg3MjUzNyljb25zb2xlLmxvZygnaHR0cHM6Ly9zbWFsbHRvb2wuZ2l0aHViLmlvLzIwMjEvMDgvMjEvZG93bmxvYWQvJywgJzE5OTMnKTs='))}();</script>
+</head> <body data-offset="120" data-spy="scroll" data-target="#affix">
+<div id="wrapper">
+<header>
+<nav class="navbar navbar-inverse ng-scope" id="autocollapse" role="navigation">
+<div class="container">
+<div class="navbar-header">
+<button class="navbar-toggle" data-target="#navbar" data-toggle="collapse" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="index.html">
+<div style="text-align:center; line-height:45px">
+<img alt="" height="40" id="logo" src="static/picture/niujiu-icon.png" width="40"/>
+</div>
+</a>
+</div>
+<div class="collapse navbar-collapse" id="navbar">
+<form class="navbar-form navbar-right" id="search" role="search">
+<div class="form-group">
+<input autocomplete="off" class="form-control" id="search-query" placeholder="Search" type="text"/>
+</div>
+</form>
+</div>
+</div>
+</nav>
+<div class="subnav navbar navbar-default">
+<div class="container hide-when-search" id="breadcrumb">
+<ul class="breadcrumb">
+<li></li>
+</ul>
+</div>
+</div>
+</header>
+<div class="container body-content">
+<div id="search-results">
+<div class="search-list">Search Results for <span></span></div>
+<div class="sr-items">
+<p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+</div>
+<ul data-first="First" data-last="Last" data-next="Next" data-prev="Previous" id="pagination"></ul>
+</div>
+</div>
+<div class="container body-content hide-when-search" role="main">
+<div class="sidenav hide-when-search">
+<a aria-controls="sidetoggle" aria-expanded="false" class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle">Show / Hide Table of Contents</a>
+<div class="sidetoggle collapse" id="sidetoggle">
+<div id="sidetoc"></div>
+</div>
+</div>
+<div class="article row grid-right">
+<div class="col-md-10">
+<article class="content wrap" data-uid="" id="_content">
+<h1 id="realtime-global-illumination">Realtime Global Illumination</h1>
+<p><img alt="Realtime GI in NIUJIU Engine" src="https://docs.flaxengine.com/manual/graphics/lighting/gi/media/realtime-gi.png" style="display: none;"/></p>
+<p>When creating large worlds or dynamic environments where lighting conditions are constantly changing (eg. because the time of day changes), you can use <strong>Realtime Global Illumination</strong> to render indirect light passing through the scene.</p>
+<p>This documentation page explains how to use GI in your projects. It also includes some useful tips and tricks at the end.</p>
+<h2 id="tutorial">Tutorial</h2>
+<p>To learn how to quickly set up Realtime Global Illumination see <a href="how-to-setup-gi.html">this tutorial</a>.</p>
+<h2 id="dynamic-diffuse-global-illumination">Dynamic Diffuse Global Illumination</h2>
+<p><img alt="DDGI in NIUJIU Engine" src="static/picture/ddgi1.png"/></p>
+<p><a href="https://morgan3d.github.io/articles/2019-04-01-ddgi/">Dynamic Diffuse Global Illumination</a> (<strong>DDGI</strong>) is an algorithm implemented in NIUJIU to render dynamic global illumination with indirect lighting. </p>
+<p>It uses light probes (world-space, automatically placed) to gather indirect lighting at a fixed location and then later sample it in materials (opaque, transparent and volumetric). To prevent light leaking, a common problem of light probe-based solutions, the DDGI algorithm renders a low-resolution depth buffer around each probe and applies the <em>Chebyshev</em> visibility weight.</p>
+<p>DDGI probes are placed around the camera and are split into a series of cascades to cover the whole scene. When the camera moves though the scene, the probes are scrolled to maintain GI coverage.</p>
+<h3 id="ddgi-algorithm">DDGI Algorithm</h3>
+<p>NIUJIU's implementation of the DDGI algorithm uses custom a <strong>Software Ray Tracing</strong> solution and an automatically <strong>scrolled probes volume</strong> with up to <strong>4 cascades</strong>. Watch the video below to learn more about the technical and artistic aspects of this rendering feature:</p>
+<center><a href="https://www.gdcvault.com/play/1026182/" target="_blank"><img src="static/picture/ddgi-video-icon.jpg" style="width:80%; border:4px solid #000"/></a></center>
+<p>Implementation is based on the following papers:</p>
+<ul>
+<li>"Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Probes", Journal of Computer Graphics Tools, April 2019, Zander Majercik, Jean-Philippe Guertin, Derek Nowrouzezahrai, and Morgan McGuire</li>
+<li>"Scaling Probe-Based Real-Time Dynamic Global Illumination for Production", <a href="https://jcgt.org/published/0010/02/01/">https://jcgt.org/published/0010/02/01/</a></li>
+<li>"Dynamic Diffuse Global Illumination with Ray-Traced Irradiance Fields", <a href="https://jcgt.org/published/0008/02/01/">https://jcgt.org/published/0008/02/01/</a></li>
+</ul>
+<h3 id="using-ddgi">Using DDGI</h3>
+<p><img alt="Enable DDGI in Graphics Settings" src="static/picture/ddgi-enabled-settings.png"/></p>
+<p>In the Post Process <em>Global Illumination</em> settings of the <a href="graphics-settings.html">Graphics Settings</a> or in a <a href="../../post-effects/post-fx-volumes.html">PostFX Volume</a> set <strong>Mode</strong> to <strong>DDGI</strong>.</p>
+<p>Then you can adjust the following options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensity</strong></td>
+<td>Global Illumination indirect lighting intensity scale. Can be used to boost or reduce the GI effect.</td>
+</tr>
+<tr>
+<td><strong>BounceIntensity</strong></td>
+<td>Global Illumination infinite indirect lighting bounce intensity scale. Can be used to boost or reduce the GI effect for light bouncing on the surfaces.</td>
+</tr>
+<tr>
+<td><strong>Temporal Response</strong></td>
+<td>Defines how quickly GI blends between the the current frame and the history buffer. Lower values update GI faster, but with more jittering and noise. If the camera in your game doesn't move much, we recommend values closer to 1.</td>
+</tr>
+<tr>
+<td><strong>Distance</strong></td>
+<td>Draw distance of the Global Illumination effect. Scenes outside the range will use fallback irradiance.</td>
+</tr>
+<tr>
+<td><strong>Fallback Irradiance</strong></td>
+<td>The irradiance lighting outside the GI range used as a fallback to prevent a pure-black scene outside the Global Illumination range.</td>
+</tr>
+</tbody>
+</table>
+<p>Additional relevant options in the <a href="graphics-settings.html">Graphics Settings</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GI Quality</strong></td>
+<td>The Global Illumination quality. Controls the quality of the GI effect.</td>
+</tr>
+<tr>
+<td><strong>GI Probes Spacing</strong></td>
+<td>The Global Illumination probes spacing distance (in world units). Defines the quality of the GI resolution. Adjust to 200-500 to improve performance and lower frequency GI data.</td>
+</tr>
+<tr>
+<td><strong>Global Surface Atlas Resolution</strong></td>
+<td>The Global Surface Atlas resolution. Adjust it if the atlas "flickers" due to overflow (eg. to 4096).</td>
+</tr>
+</tbody>
+</table>
+<p>You can adjust the maximum atlas resolution in Graphics Settings with the <em>Global Surface Atlas Resolution</em> property. Larger scenes where a high view distance is required should use a bigger atlas size to cover as many of the objects with gi as possible.</p>
+<h3 id="ray-traced-reflections">Ray Traced Reflections</h3>
+<p><img alt="DDGI Ray Traced Reflections" src="static/picture/ddgi-reflections.png"/></p>
+<p>In addition to diffuse lighting, the specular lighting can be improved with Global Illumination by changing the <strong>Trace Mode</strong> to <strong>Software Tracing</strong> in the <em>Screen Space Reflections</em> category (in the Graphics Settings or in a PostFx Volume).</p>
+<p>This uses our custom Software Tracing of the Global Surface Atlas as a fallback method to the default <em>Screen Tracing</em> (also known as <em>Screen Space Reflections</em>), which does screen-space, depth buffer tracing with scene color sampling.</p>
+<p>This screen space rendering method however comes with one major limitation, that is that pixels that are visible on-screen can be used in reflections. With software raytracing using the Global SDF and the Global Surface Atlas, full-scene raytracing is used which provides reflections even for off-screen objects.</p>
+<p>Using this feature can have a significant performance impact (between 0.5-1ms of GPU time), but drastically enhances the look of the scenes by making the lighting more realistic and complete.</p>
+<h3 id="software-ray-tracing">Software Ray Tracing</h3>
+<p>The key difference between the original DDGI algorithm and the NIUJIU implementation is the use of custom <strong>software raytracing instead of hardware raytracing</strong>. That's because we wanted to support using realtime GI even on older hardware which often does not support RTX-features.</p>
+<p>Our implementation uses <em>Signed Distance Fields</em> rasterized into the <a href="../../models/sdf.html">Global SDF</a> to perform ray tracing in the scene. However, this returns only the intersection point between ray and scene geometry, while the GI also needs to evaluate the direct and bounced indirect lighting. </p>
+<p>To solve this, we implemented the <strong>Global Surface Atlas</strong>, which is a render pass that renders the surfaces scene objects which are near the camera into one giant atlas texture with projections of the object sides. This works similar to GBuffer rendering where materials output low-resolution color, emissive, roughness, normal, depth, etc. Then we light those pixels to evaluate direct and indirect lighting depending on the materials of the surfaces. Global Surface Atlas allows sampling these surfaces at an arbitrary location in the world, which makes it possible to evaluate lighting at the Global SDF trace hit location.</p>
+<h3 id="debug-visualization">Debug Visualization</h3>
+<p><img alt="Global Surface Atlas Debug Preview" src="https://docs.flaxengine.com/manual/graphics/lighting/gi/media/ddgi-global-surface-atlas.png" style="display: none;"/></p>
+<p>The image above shows the Debug visualization of the Global Surface Atlas (access this via <strong>View -&gt; Debug View Global Surface Atlas</strong> in any 3D viewport).</p>
+<p>The main part of the view contains the rasterized Global SDF as well as sampled atlas lighting. <strong>That's what the Software Raytracer sees</strong> and what is used for evaluating Global Illumination, thus <strong>it's essential to use this viewport to inspect the scene</strong> when working on GI in your levels. </p>
+<p>On the right, starting from the top, you can see the Diffuse color of the Atlas surfaces, Normal vectors and packed other properties (AO, roughness, metalness).</p>
+<p>As you can see, the Global Surface Atlas is a low-resolution representation of the scene, and combined with Global SDF has a <strong>precision between 10-20cm nearby camera</strong>. It can efficiently <strong>cover a scene up to 500m</strong> to have global lighting even far away from the camera. </p>
+<h3 id="debugging-the-surface-atlas">Debugging the Surface Atlas</h3>
+<p><img alt="Debug Global Surface Atlas" src="static/picture/ddgi-surface-atlas-debug.png"/></p>
+<p>A common problem when working with DDGI in NIUJIU is the inefficient representation of object surfaces in the Global Surface Atlas. In many cases that is caused by inaccurate SDF mesh representation, and in less frequent cases the object representation in the atlas is missing.</p>
+<p>The debug viewport for Surface Atlas highlights <strong>missing surface pixels with a pink color</strong> inside the Diffuse viewport (the one in the upper right corner). This will usually be large meshes with interiors because the object projections are performed from 6 sides (top, bottom, left, right, front and back), so it misses the interior sides. </p>
+<p>Some minimal pink color spots can appear and are normal and not a bigger problem, but should still be minimized in order to achieve good indirect lighting quality. There are several ways to improve this in your scenes:</p>
+<ul>
+<li>Try splitting large objects into smaller parts (eg. house building walls split into 4 parts with separate roof and floor),</li>
+<li>Setting up LODs for meshes (Surface Atlas always uses the lowest LOD for rasterization).</li>
+</ul>
+<h3 id="debugging-ddgi-probes">Debugging DDGI Probes</h3>
+<p><img alt="Debug DDGI Probes" src="static/picture/ddgi-probes.png"/></p>
+<p>Use <strong>View -&gt; Debug View -&gt; Global Illumination</strong> to preview DDGI probes in a viewport. This is useful to see if the automatic probe relocation causes problems.</p>
+<h3 id="ddgi-tips--tricks">DDGI Tips &amp; Tricks</h3>
+<ul>
+<li>Setup proper <a href="../../models/sdf.html">Global SDF</a> for a scene.</li>
+<li>Use <code>StaticFlags</code> on static scene objects to optimize rendering.</li>
+<li>If an object surface changes color/ emissive frequently (eg. animated in a shader or toggled at runtime), remove <code>StaticFlags.Lightmap</code> from it. This will cause it to be updated frequently instead of being cached.</li>
+<li>Use LODs for complex meshes (Global Surface Atlas rasterization is faster for meshes with a lower triangle count).</li>
+<li>A material's <strong>Position Offset is not supported</strong> and might cause lighting issues.</li>
+<li><strong>Meshes need to have simple interiors</strong> (eg. house model with separate walls) - use Global Surface Atlas debug view to analyze your content.</li>
+<li>Large emissive surfaces like a TV screen might need additional light sources to correctly cover specular lighting.</li>
+<li>Small emissive objects might flicker due to imperfections caused by reduced rendering resources resolution.</li>
+</ul>
+<h3 id="ddgi-cost">DDGI Cost</h3>
+<p> Total GPU memory usage of DDGI is between 200-400 MB (depending on quality and content):</p>
+<ul>
+<li>DDGI uses up to 69 MB of GPU memory (depending on quality) <em>(nice)</em></li>
+<li>Global Surface Atlas uses around 49 MB of GPU memory (or more when using higher resolution)</li>
+<li>Global SDF uses up to 130 MB of GPU memory (depending on the quality)</li>
+<li>Models SDFs can use several MBs of GPU memory</li>
+</ul>
+</article>
+</div>
+<div class="hidden-sm col-md-2" role="complementary">
+<div class="sideaffix">
+<div class="contribution">
+<ul class="nav">
+<li>
+<a class="contribution-link" href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/lighting/gi/realtime.md/#L1">Improve this Doc</a>
+</li>
+</ul>
+</div>
+<nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+<h5>In This Article</h5>
+<div></div>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class="grad-bottom"></div>
+<div class="footer">
+<div class="container">
+<span class="pull-right">
+<a href="#top">Back to top</a>
+</span>
+            Copyright © 2012-2024 Wojciech Figat
+            
+          </div>
+</div>
+</footer>
+</div>
+<script src="static/js/docfx.vendor.js" type="text/javascript"></script>
+<script src="static/js/docfx.js" type="text/javascript"></script>
+<script src="static/js/main.js" type="text/javascript"></script>
+</body>
+</html>

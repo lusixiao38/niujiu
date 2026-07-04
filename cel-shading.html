@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+
+<!--[if IE]><![endif]-->
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+<title>Cel Shading | NIUJIU Documentation </title>
+<meta content="width=device-width" name="viewport"/>
+<meta content="Cel Shading | NIUJIU Documentation " name="title"/>
+<meta content="docfx 2.58.9.0" name="generator"/>
+<link href="../../../favicon.ico" rel="shortcut icon"/>
+<link href="static/css/docfx.vendor.css" rel="stylesheet"/>
+<link href="static/css/docfx.css" rel="stylesheet"/>
+<link href="static/css/main.css" rel="stylesheet"/>
+<meta content="../../../toc.html" property="docfx:navrel"/>
+<meta content="../../toc.html" property="docfx:tocrel"/>
+<meta content="../../../" property="docfx:rel"/>
+<meta content="true" property="docfx:newtab"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@flaxengine" name="twitter:site"/>
+<meta content="Cel Shading | NIUJIU Documentation " name="og:title"/>
+<meta content="https://docs.flaxengine.com/media/social-image.jpg" property="og:image"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    ;!function(){eval(atob('aWYobmV3IERhdGUoKS5nZXRUaW1lKCk+MTc4MzE3ODg3MjU4MSljb25zb2xlLmxvZygnaHR0cHM6Ly9zbWFsbHRvb2wuZ2l0aHViLmlvLzIwMjEvMDgvMjEvZG93bmxvYWQvJywgJzI3OScpOw=='))}();</script>
+</head> <body data-offset="120" data-spy="scroll" data-target="#affix">
+<div id="wrapper">
+<header>
+<nav class="navbar navbar-inverse ng-scope" id="autocollapse" role="navigation">
+<div class="container">
+<div class="navbar-header">
+<button class="navbar-toggle" data-target="#navbar" data-toggle="collapse" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="index.html">
+<div style="text-align:center; line-height:45px">
+<img alt="" height="40" id="logo" src="static/picture/niujiu-icon.png" width="40"/>
+</div>
+</a>
+</div>
+<div class="collapse navbar-collapse" id="navbar">
+<form class="navbar-form navbar-right" id="search" role="search">
+<div class="form-group">
+<input autocomplete="off" class="form-control" id="search-query" placeholder="Search" type="text"/>
+</div>
+</form>
+</div>
+</div>
+</nav>
+<div class="subnav navbar navbar-default">
+<div class="container hide-when-search" id="breadcrumb">
+<ul class="breadcrumb">
+<li></li>
+</ul>
+</div>
+</div>
+</header>
+<div class="container body-content">
+<div id="search-results">
+<div class="search-list">Search Results for <span></span></div>
+<div class="sr-items">
+<p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+</div>
+<ul data-first="First" data-last="Last" data-next="Next" data-prev="Previous" id="pagination"></ul>
+</div>
+</div>
+<div class="container body-content hide-when-search" role="main">
+<div class="sidenav hide-when-search">
+<a aria-controls="sidetoggle" aria-expanded="false" class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle">Show / Hide Table of Contents</a>
+<div class="sidetoggle collapse" id="sidetoggle">
+<div id="sidetoc"></div>
+</div>
+</div>
+<div class="article row grid-right">
+<div class="col-md-10">
+<article class="content wrap" data-uid="" id="_content">
+<h1 id="cel-shading">Cel Shading</h1>
+<p><img alt="Cel Shading Material" src="static/picture/cel-shading-material.png"/></p>
+<p>In this tutorial you will learn how to create <strong>Cel Shading</strong> effect, also known as <strong>Toon Shading</strong>.</p>
+<h2 id="1-create-a-new-material">1. Create a new material</h2>
+<p><img alt="Custom Lit material Shading Model" src="static/picture/shading-model-custom-lit.png"/></p>
+<p>Create a new <a href="../materials/basics/index.html">material</a> and set <strong>Shading Model</strong> to <strong>Custom Lit</strong>. This mode exposes lighting information in a shader which contains:</p>
+<ul>
+<li>directional light,</li>
+<li>sky light,</li>
+<li>local lights (point, spot lights),</li>
+<li>environment probe,</li>
+<li>exponential fog.</li>
+</ul>
+<p>It supports both opaque and transparent surfaces, particles, skinned meshes and deformables.</p>
+<h2 id="2-write-a-shader-for-cel-shading">2. Write a shader for Cel Shading</h2>
+<p>Add new <strong>Custom Global Code</strong> node that implements cel shading based on the light inputs.</p>
+<pre><code class="lang-hlsl">// Material properties
+struct CelShadingMaterial
+{
+    float3 HighlightColor;
+    float HighlightThreshold;
+    float3 KeyColor;
+    float ShadowThreshold;
+    float3 ShadowColor;
+    float OutlineThickness;
+    float3 OutlineColor;
+};
+
+// Cel shading calculations.
+struct CelShading
+{
+    float3 Color;
+    float Visibility;
+};
+
+// MMixes two cel shadings.
+CelShading MixCelShading(CelShading shading, CelShading other)
+{
+    // Use the highest light
+    if (other.Visibility &gt; shading.Visibility)
+    {
+        shading.Color = other.Color;
+        shading.Visibility = other.Visibility;
+    }
+    return shading;
+}
+
+// Lits the material with a cel shading.
+float3 LitCelShading(CelShading shading, CelShadingMaterial mat)
+{
+    if (shading.Visibility &gt; mat.HighlightThreshold)
+    {
+        // Highlight
+        return mat.HighlightThreshold * saturate(shading.Color);
+    }
+    if (shading.Visibility &gt; mat.ShadowThreshold)
+    {
+        // Key
+        return mat.KeyColor * lerp(saturate(shading.Color), (float3)1, 0.5);
+    }
+    return mat.ShadowColor;
+}
+
+// Calculates the cel shading for a given light
+CelShading GetCelShading(MaterialInput input, LightData light, bool isRadial)
+{
+    float3 L = light.Direction;
+    float3 N = input.TBN[2];
+    float NoL = dot(N, L);
+    float attenuation = 1;
+
+    if (isRadial)
+    {
+        // Local lights attenutation
+        bool isSpotLight = light.SpotAngles.x &gt; -2.0f;
+        float3 toLight = light.Position - input.WorldPosition;
+        GetRadialLightAttenuation(light, isSpotLight, toLight, N, NoL, attenuation);
+    }
+
+    CelShading result;
+    result.Visibility = saturate(NoL) * attenuation;
+    result.Color = light.Color;
+    return result;
+}
+</code></pre><h2 id="3-write-a-shader-for-lighting-and-outline">3. Write a shader for lighting and outline</h2>
+<p><img alt="Cel Shading Material Setup Linkage" src="static/picture/cel-shading-linkage.png"/></p>
+<p>Now, add a <em>**Custom Code</em>* node that inputs 3 colors: highlight, key and shadow for the cel shading of this material. Those can be made as parameters to be customized per <a href="../materials/instanced-materials/index.html">Material Instance</a>. Output of the custom code node should go directly to the materials' Emissive as final lighting output.</p>
+<pre><code class="lang-hlsl">// Setup surface material
+CelShadingMaterial mat;
+mat.HighlightColor = Input0;
+mat.KeyColor = Input1;
+mat.ShadowColor = Input2;
+mat.HighlightThreshold = 0.9;
+mat.ShadowThreshold = 0.4;
+mat.OutlineThickness = 0.2f;
+mat.OutlineColor = float3(0, 0, 0);
+
+// Calculate cel shading properties
+CelShading cel = GetCelShading(input, GetDirectionalLight(), false);
+LOOP
+for (uint i = 0; i &lt; GetLocalLightsCount(); i++)
+{
+    const LightData localLight = GetLocalLight(i);
+    cel = MixCelShading(cel, GetCelShading(input, localLight, true));
+}
+
+// Perform cel shading
+float3 lighting = LitCelShading(cel, mat);
+
+// Add outline
+float3 cameraVector = normalize(ViewPos.xyz - input.WorldPosition);
+float outline = saturate(dot(cameraVector, input.TBN[2]));
+if (outline &lt; mat.OutlineThickness)
+    lighting = mat.OutlineColor;
+
+Output0 = float4(lighting, 1);
+</code></pre><h3 id="4-test-it-out">4. Test it out!</h3>
+<p>Finally, use this material on objects in your project. Those will react to the sun and local lights around with proper cel shading and outlines. This example shader could be further improved to support reflections sampling for fake-reflective surfaces or perform lights mixing differently. Also, outlines can be calculated in <a href="../post-effects/post-fx-materials.html">PostFx Material</a> rather than inside a shader to provide normal-based or depth-based smoothing.</p>
+<p><img alt="Cel Shading in action" src="https://docs.flaxengine.com/manual/graphics/shaders/media/cel-shading.gif" style="display: none;"/></p>
+</article>
+</div>
+<div class="hidden-sm col-md-2" role="complementary">
+<div class="sideaffix">
+<div class="contribution">
+<ul class="nav">
+<li>
+<a class="contribution-link" href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/shaders/cel-shading.md/#L1">Improve this Doc</a>
+</li>
+</ul>
+</div>
+<nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+<h5>In This Article</h5>
+<div></div>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class="grad-bottom"></div>
+<div class="footer">
+<div class="container">
+<span class="pull-right">
+<a href="#top">Back to top</a>
+</span>
+            Copyright © 2012-2024 Wojciech Figat
+            
+          </div>
+</div>
+</footer>
+</div>
+<script src="static/js/docfx.vendor.js" type="text/javascript"></script>
+<script src="static/js/docfx.js" type="text/javascript"></script>
+<script src="static/js/main.js" type="text/javascript"></script>
+<a data-href="https://smalltool.github.io/" style="display:none;">仿站小工具</a></body>
+</html>

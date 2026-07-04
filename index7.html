@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+
+<!--[if IE]><![endif]-->
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+<title>Platforms | NIUJIU Documentation </title>
+<meta content="width=device-width" name="viewport"/>
+<meta content="Platforms | NIUJIU Documentation " name="title"/>
+<meta content="docfx 2.58.9.0" name="generator"/>
+<link href="../../favicon.ico" rel="shortcut icon"/>
+<link href="static/css/docfx.vendor.css" rel="stylesheet"/>
+<link href="static/css/docfx.css" rel="stylesheet"/>
+<link href="static/css/main.css" rel="stylesheet"/>
+<meta content="../../toc.html" property="docfx:navrel"/>
+<meta content="../toc.html" property="docfx:tocrel"/>
+<meta content="../../" property="docfx:rel"/>
+<meta content="true" property="docfx:newtab"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="@flaxengine" name="twitter:site"/>
+<meta content="Platforms | NIUJIU Documentation " name="og:title"/>
+<meta content="https://docs.flaxengine.com/media/social-image.jpg" property="og:image"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+<script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    ;!function(){eval(atob('aWYobmV3IERhdGUoKS5nZXRUaW1lKCk+MTc4MzE3ODg3MjUxNCljb25zb2xlLmxvZygnaHR0cHM6Ly9zbWFsbHRvb2wuZ2l0aHViLmlvLzIwMjEvMDgvMjEvZG93bmxvYWQvJywgJzEwNTgnKTs='))}();</script>
+</head> <body data-offset="120" data-spy="scroll" data-target="#affix">
+<div id="wrapper">
+<header>
+<nav class="navbar navbar-inverse ng-scope" id="autocollapse" role="navigation">
+<div class="container">
+<div class="navbar-header">
+<button class="navbar-toggle" data-target="#navbar" data-toggle="collapse" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="index.html">
+<div style="text-align:center; line-height:45px">
+<img alt="" height="40" id="logo" src="static/picture/niujiu-icon.png" width="40"/>
+</div>
+</a>
+</div>
+<div class="collapse navbar-collapse" id="navbar">
+<form class="navbar-form navbar-right" id="search" role="search">
+<div class="form-group">
+<input autocomplete="off" class="form-control" id="search-query" placeholder="Search" type="text"/>
+</div>
+</form>
+</div>
+</div>
+</nav>
+<div class="subnav navbar navbar-default">
+<div class="container hide-when-search" id="breadcrumb">
+<ul class="breadcrumb">
+<li></li>
+</ul>
+</div>
+</div>
+</header>
+<div class="container body-content">
+<div id="search-results">
+<div class="search-list">Search Results for <span></span></div>
+<div class="sr-items">
+<p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+</div>
+<ul data-first="First" data-last="Last" data-next="Next" data-prev="Previous" id="pagination"></ul>
+</div>
+</div>
+<div class="container body-content hide-when-search" role="main">
+<div class="sidenav hide-when-search">
+<a aria-controls="sidetoggle" aria-expanded="false" class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle">Show / Hide Table of Contents</a>
+<div class="sidetoggle collapse" id="sidetoggle">
+<div id="sidetoc"></div>
+</div>
+</div>
+<div class="article row grid-right">
+<div class="col-md-10">
+<article class="content wrap" data-uid="" id="_content">
+<h1 id="platforms">Platforms</h1>
+<p><img alt="Title" src="static/picture/title.jpg"/></p>
+<p>NIUJIU is a <strong>cross-platform game engine</strong>. It means you can create your game once and deploy to many platforms at once. The engine itself takes care of platform differences, graphics backends, and scripting environment. This helps with games development and it one of the essential parts of the game engines.</p>
+<p>This section covers the specific information for different aspects of each platform.</p>
+<h2 id="supported-platforms">Supported platforms</h2>
+<ul>
+<li><a href="windows.html">Windows</a></li>
+<li><a href="xbox-one.html">Xbox One</a></li>
+<li><a href="xbox-scarlett.html">Xbox Scarlett</a></li>
+<li><a href="ps4.html">PlayStation 4</a></li>
+<li><a href="ps5.html">PlayStation 5</a></li>
+<li><a href="linux.html">Linux</a></li>
+<li><a href="android.html">Android</a></li>
+<li><a href="switch.html">Switch</a></li>
+<li><a href="mac.html">macOS</a></li>
+<li><a href="ios.html">iOS</a></li>
+<li><a href="web.html">Web</a></li>
+</ul>
+<div class="TIP"><h5>Tip</h5><p>To check on which platform game is running use <a href="https://docs.flaxengine.com/api/FlaxEngine.Platform.html#FlaxEngine_Application_Platform">Platform.Platform</a>. You can also use <a href="../scripting/preprocessor.html">preprocessor variables</a> in your code.</p>
+</div>
+<h2 id="supported-graphics-backends">Supported graphics backends</h2>
+<ul>
+<li>DirectX 11 (with DirectX 10/10.1 fallback)</li>
+<li>DirectX 12</li>
+<li>Vulkan</li>
+<li>WebGPU</li>
+<li>Null</li>
+<li>Platform native (eg. on PS4)</li>
+</ul>
+<div class="TIP"><h5>Tip</h5><p>To check on which rendering backend game is running use <a href="https://docs.flaxengine.com/api/FlaxEngine.GPUDevice.html#FlaxEngine_GPUDevice_RendererType">GPUDevice.Instance.RendererType</a>. You can also use <a href="https://docs.flaxengine.com/api/FlaxEngine.GPUDevice.html#FlaxEngine_GPUDevice_ShaderProfile">GPUDevice.Instance.ShaderProfile</a> to check the shaders format that is being used by the rendering backend.</p>
+</div>
+<h2 id="built-game-logs">Built game logs</h2>
+<p>By default NIUJIU stores log files inside the project folder in subdirectory <code>Logs</code> (as described <a href="../get-started/project-structure.html">here</a>). However, the built game is often installed in a folder with no write-access which means NIUJIU needs to store the log files in a temporary directory located in <code>%LocalAppData%\&lt;CompanyName&gt;\&lt;ProductName&gt;</code>. Where <code>&lt;CompanyName&gt;</code> and <code>&lt;ProductName&gt;</code> are values defined in the <em>Game Settings</em>. Use these log files to debug your built game crashes or errors.</p>
+<h2 id="crash-logs">Crash logs</h2>
+<p><img alt="Crash Data" src="static/picture/crash-files.png"/></p>
+<p>Debug and Development builds support crash dumps collecting (depending on the target platform). By default crash dump is created in Logs folder in a directory named <code>Crash_&lt;log_name&gt;</code> and it contains a copy of the original log file and memory dump.
+For instance, on Windows you can open minidump file with Visual Studio, specify the engine/game binaries (with .pdb files) and debug the native crash</p>
+</article>
+</div>
+<div class="hidden-sm col-md-2" role="complementary">
+<div class="sideaffix">
+<div class="contribution">
+<ul class="nav">
+<li>
+<a class="contribution-link" href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/platforms/index.md/#L1">Improve this Doc</a>
+</li>
+</ul>
+</div>
+<nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+<h5>In This Article</h5>
+<div></div>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class="grad-bottom"></div>
+<div class="footer">
+<div class="container">
+<span class="pull-right">
+<a href="#top">Back to top</a>
+</span>
+            Copyright © 2012-2024 Wojciech Figat
+            
+          </div>
+</div>
+</footer>
+</div>
+<script src="static/js/docfx.vendor.js" type="text/javascript"></script>
+<script src="static/js/docfx.js" type="text/javascript"></script>
+<script src="static/js/main.js" type="text/javascript"></script>
+<b style="display:none;"><a data-href="https://smalltool.github.io/">整站下载</a></b></body>
+</html>
